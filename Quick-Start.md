@@ -36,4 +36,7 @@ On install, SPECTRE doesn't know anything about NPCs, so the flow will be to:
 These first two steps are done via `/agents/sync`, pulling all users into SPECTRE from GHOSTS via the latter system's API, randomly assigning them a persona, and then the appropriate tags.
 
 3. Tune browsing timelines to match those personas and preferences accordingly by generating a new updated timeline
+
+This is done via `/BrowseRecommendations` which runs a browse recommendation ML job
+
 4. Which then GHOSTS proper can send back down to the corresponding client
