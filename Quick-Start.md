@@ -1,5 +1,7 @@
 The easiest way to get started with SPECTRE is probably through Docker using the supplied docker-compose.yml file within the repository.
 
+First, look at appsettings.json - there is a configuration value for the already running GHOSTS API URL `"GhostsApiUrl": "http://host.docker.internal:52388",` - change this to suit your currently running install. The other value will be for your running instance of postgres, under `DefaultConnection`, change the Host value here as well.
+
 To get the container running, perform the following commands in the terminal:
 
 ```bash
@@ -7,7 +9,7 @@ cd ghosts-spectre
 docker-compose up -d
 ```
 
-The default URL will be `http://localhost:5002`
+The swagger URL will be `http://localhost:5002/swagger`.
 
 Note that a `_data` directory was created on your host machine, this folder is mapped from your host machine to the app/config folder inside the container. This makes it easier to load files for processing from your host machine that are accessible to the SPECTRE application running inside the container. There are several files here by default:
 
@@ -26,9 +28,12 @@ High and low represent that limits for the random values generated for that pref
 
 ***
 
-On install, SPECTRE doesn't know anything about NPCs. The flow will be to:
+On install, SPECTRE doesn't know anything about NPCs, so the flow will be to:
 
 1. Import existing GHOSTS NPCs from an already running GHOSTS instance
 2. Randomly assign those NPCs personas and corresponding preference values
+
+These first two steps are done via `/agents/sync`, pulling all users into SPECTRE from GHOSTS via the latter system's API, randomly assigning them a persona, and then the appropriate tags.
+
 3. Tune browsing timelines to match those personas and preferences accordingly by generating a new updated timeline
 4. Which then GHOSTS proper can send back down to the corresponding client
